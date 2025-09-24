@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ohana - Carta Digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🍴 Ohana</h1>
+    <nav>
+      <button onclick="mostrarSeccion('ofertas')">Ofertas del Día</button>
+      <button onclick="mostrarSeccion('comida')">Comida</button>
+      <button onclick="mostrarSeccion('postres')">Postres</button>
+      <button onclick="mostrarSeccion('bebidas')">Bebidas</button>
+      <button onclick="mostrarSeccion('antojos')">Antojos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="ofertas" class="seccion activa">
+      <h2>🎉 Ofertas del Día</h2>
+      <div class="menu">
+        <div class="item">
+          <img src="images/oferta1.jpg" alt="Oferta 1" />
+          <h3>Combo Almuerzo</h3>
+          <p>S/. 14.00</p>
+          <button class="agregar">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="comida" class="seccion">
+      <h2>🍽 Comida</h2>
+      <div class="menu">
+        <div class="item">
+          <img src="images/comida1.jpg" alt="Plato 1" />
+          <h3>Arroz con Pollo</h3>
+          <p>S/. 12.00</p>
+          <button class="agregar">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="postres" class="seccion">
+      <h2>🍰 Postres</h2>
+      <div class="menu">
+        <div class="item">
+          <img src="images/postre1.jpg" alt="Postre 1" />
+          <h3>Cheesecake</h3>
+          <p>S/. 8.00</p>
+          <button class="agregar">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="bebidas" class="seccion">
+      <h2>🥤 Bebidas</h2>
+      <div class="menu">
+        <div class="item">
+          <img src="images/bebida1.jpg" alt="Bebida 1" />
+          <h3>Jugo de Maracuyá</h3>
+          <p>S/. 5.00</p>
+          <button class="agregar">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="antojos" class="seccion">
+      <h2>🍟 Antojos</h2>
+      <div class="menu">
+        <div class="item">
+          <img src="images/antojo1.jpg" alt="Antojo 1" />
+          <h3>Papas Fritas</h3>
+          <p>S/. 6.00</p>
+          <button class="agregar">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="formulario">
+      <h2>🛒 Tu Pedido</h2>
+      <ul id="carrito"></ul>
+
+      <label>📅 Día:
+        <input type="date" id="fecha">
+      </label>
+
+      <label>⏰ Hora:
+        <input type="time" id="hora">
+      </label>
+
+      <button id="reservar">Reservar por WhatsApp</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>📍 Av. cordillera oriental | 📞 970 861 589</p>
+    <p>Gracias por visitar Ohana 🍽</p>
+  </footer>
+
+  <script>
+    const carrito = [];
+
+    function mostrarSeccion(id) {
+      document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('activa'));
+      document.getElementById(id).classList.add('activa');
+      asignarBotonesAgregar();
+    }
+
+    function asignarBotonesAgregar() {
+      document.querySelectorAll('.agregar').forEach(btn => {
+        btn.onclick = () => {
+          const item = btn.parentElement;
+          const nombre = item.querySelector('h3').innerText;
+          const precio = item.querySelector('p').innerText;
+          carrito.push(`${nombre} - ${precio}`);
+          actualizarCarrito();
+        };
+      });
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById('carrito');
+      lista.innerHTML = '';
+      carrito.forEach(p => {
+        const li = document.createElement('li');
+        li.textContent = p;
+        lista.appendChild(li);
+      });
+    }
+
+    document.getElementById('reservar').onclick = () => {
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const mensaje = `Hola, quiero reservar:\n\n${carrito.join('\n')}\n\nPara el día: ${fecha} a las ${hora}`;
+      const url = `https://wa.me/51970861589?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    };
+
+    window.onload = () => {
+      asignarBotonesAgregar();
+    }
+  </script>
+</body>
+</html>
